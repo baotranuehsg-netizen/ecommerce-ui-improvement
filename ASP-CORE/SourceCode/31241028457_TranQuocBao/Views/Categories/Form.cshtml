@@ -1,0 +1,15 @@
+@model Category
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Thêm thể loại" : "Sửa thể loại";
+    var action = Model.Id == 0 ? "Create" : "Edit";
+}
+<a class="back-link" asp-action="Index">Quản lý thể loại</a>
+<section class="panel form-panel">
+    <h1>@ViewData["Title"]</h1>
+    <form asp-action="@action" asp-route-id="@(Model.Id == 0 ? (int?)null : Model.Id)" method="post">
+        <div asp-validation-summary="ModelOnly" class="form-error"></div>
+        <div class="field"><label asp-for="Name"></label><input asp-for="Name" /><span asp-validation-for="Name" class="form-error"></span></div>
+        <button class="button primary" type="submit">Lưu thể loại</button>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

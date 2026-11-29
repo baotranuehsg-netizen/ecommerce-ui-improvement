@@ -1,0 +1,41 @@
+@model CartPage
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    var locale = CultureInfo.GetCultureInfo("vi-VN");
+}
+<a class="back-link" asp-controller="Products" asp-action="Index" asp-fragment="catalog">Tiếp tục mua sắm</a>
+<h1>Giỏ hàng</h1>
+@if (Model.Lines.Count == 0)
+{
+    <div class="panel empty"><p>Giỏ hàng đang trống.</p><a class="button primary" asp-controller="Products" asp-action="Index" asp-fragment="catalog">Xem sản phẩm</a></div>
+}
+else
+{
+    <div class="checkout-grid">
+        <section class="panel table-wrap" aria-label="Sản phẩm trong giỏ">
+            <table class="store-table">
+                <thead><tr><th scope="col">Sản phẩm</th><th scope="col">Đơn giá</th><th scope="col">Số lượng</th><th scope="col">Thành tiền</th><th scope="col">Thao tác</th></tr></thead>
+                <tbody>
+                @foreach (var line in Model.Lines)
+                {
+                    <tr>
+                        <td><a class="table-product" asp-controller="Products" asp-action="Details" asp-route-id="@line.Product.Id"><img src="@line.Product.ImagePath" alt="" />@line.Product.Name</a></td>
+                        <td>@line.Product.Price.ToString("N0", locale) ₫</td>
+                        <td><form asp-action="Update" asp-route-id="@line.Product.Id" method="post" class="quantity-form">
+                            <input name="quantity" type="number" min="1" max="99" value="@line.Quantity" aria-label="Số lượng @line.Product.Name" required />
+                            <button class="button secondary small" type="submit">Cập nhật</button>
+                        </form></td>
+                        <td>@line.Subtotal.ToString("N0", locale) ₫</td>
+                        <td><form asp-action="Remove" asp-route-id="@line.Product.Id" method="post"><button class="link-button danger-link" type="submit" aria-label="Xóa @line.Product.Name">Xóa</button></form></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </section>
+        <aside class="panel summary-panel">
+            <h2>Tóm tắt đơn hàng</h2>
+            <dl class="facts"><dt>Số lượng</dt><dd>@Model.Lines.Sum(x => x.Quantity)</dd><dt>Tổng tiền</dt><dd>@Model.Total.ToString("N0", locale) ₫</dd></dl>
+            <a class="button primary" asp-action="Checkout">Đặt hàng</a>
+        </aside>
+    </div>
+}

@@ -1,0 +1,21 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+<a class="back-link" asp-action="Index" asp-fragment="catalog">Danh sách sản phẩm</a>
+<div class="detail-grid">
+    <img class="detail-photo" src="@Model.ImagePath" alt="@Model.Name" />
+    <section class="panel detail-copy">
+        <p class="muted">@Model.Category.Name</p>
+        <h1>@Model.Name</h1>
+        <p class="large-price">@Model.Price.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) ₫</p>
+        <p>@Model.Summary</p>
+        <dl class="facts">
+            <dt>Ngày phát hành</dt><dd>@Model.ReleaseDate.ToString("dd/MM/yyyy")</dd>
+            <dt>Xếp hạng</dt><dd>@Model.Rating / 5</dd>
+        </dl>
+        <form asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Id" method="post">
+            <button class="button primary" type="submit">Thêm vào giỏ</button>
+        </form>
+    </section>
+</div>

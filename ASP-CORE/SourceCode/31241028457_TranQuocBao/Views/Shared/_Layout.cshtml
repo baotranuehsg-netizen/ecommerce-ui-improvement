@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Trạm Vali</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#content">Đến nội dung chính</a>
+    <header class="site-header">
+        <div class="shell nav-shell">
+            <a class="brand" asp-controller="Products" asp-action="Index"><span class="brand-icon" aria-hidden="true"></span>Trạm Vali</a>
+            <nav class="shop-nav" aria-label="Cửa hàng">
+                <a asp-controller="Products" asp-action="Index" asp-fragment="catalog">Sản phẩm</a>
+                @if (User.IsInRole("Administrator"))
+                {
+                    <a asp-controller="Products" asp-action="Manage">Quản lý sản phẩm</a>
+                    <a asp-controller="Categories" asp-action="Index">Thể loại</a>
+                }
+            </nav>
+            <div class="account-nav">
+                <partial name="_LoginPartial" />
+                <a class="cart-link" asp-controller="Cart" asp-action="Index">Giỏ hàng <span>@CartService.Read(Context.Session).Values.Sum()</span></a>
+            </div>
+        </div>
+    </header>
+    <main id="content" class="shell page-shell">
+        @if (TempData["Notice"] is string notice)
+        {
+            <p class="notice" role="status">@notice</p>
+        }
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="shell footer-shell">
+            <a class="brand" asp-controller="Products" asp-action="Index">Trạm Vali</a>
+            <p>&copy; @DateTime.Now.Year · 31241028457 · Trần Quốc Bảo</p>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

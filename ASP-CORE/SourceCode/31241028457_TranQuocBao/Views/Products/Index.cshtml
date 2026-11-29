@@ -1,0 +1,61 @@
+@model CatalogPage
+@{
+    ViewData["Title"] = "Cửa hàng vali";
+    var locale = CultureInfo.GetCultureInfo("vi-VN");
+}
+@if (string.IsNullOrEmpty(Model.Query) && !Model.CategoryId.HasValue)
+{
+    <section class="shop-hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <h1 id="hero-title">Vali cho mọi<br />hành trình.</h1>
+            <p>Chọn vali xách tay cho chuyến đi ngắn ngày, hoặc vali ký gửi cho những hành trình xa hơn.</p>
+            <a class="button primary" href="#catalog">Khám phá sản phẩm</a>
+        </div>
+        <img class="hero-image" src="~/images/hero.jpg" width="1280" height="850" alt="Vali xách tay màu xanh cobalt trong nhà ga" fetchpriority="high" />
+    </section>
+}
+<section class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="section-head">
+        <div>
+            <h2 id="catalog-title">Chọn vali của bạn</h2>
+            <p>@Model.Products.Count sản phẩm</p>
+        </div>
+        <form class="search" method="get" asp-action="Index" asp-fragment="catalog">
+            <label class="visually-hidden" for="catalog-query">Tên sản phẩm</label>
+            @if (Model.CategoryId.HasValue) { <input type="hidden" name="categoryId" value="@Model.CategoryId" /> }
+            <input id="catalog-query" type="search" name="q" value="@Model.Query" placeholder="Tìm theo tên vali" />
+            <button class="button secondary" type="submit">Tìm kiếm</button>
+        </form>
+    </div>
+    <nav class="filters" aria-label="Thể loại sản phẩm">
+        <a class="@(!Model.CategoryId.HasValue ? "selected" : "")" asp-action="Index" asp-route-q="@Model.Query" asp-fragment="catalog">Tất cả</a>
+        @foreach (var category in Model.Categories)
+        {
+            <a class="@(Model.CategoryId == category.Id ? "selected" : "")" asp-action="Index" asp-route-categoryId="@category.Id" asp-route-q="@Model.Query" asp-fragment="catalog">@category.Name</a>
+        }
+    </nav>
+    @if (Model.Products.Count == 0)
+    {
+        <p class="empty">Chưa tìm thấy sản phẩm phù hợp. <a asp-action="Index" asp-fragment="catalog">Xem tất cả</a></p>
+    }
+    <div class="product-grid">
+        @foreach (var product in Model.Products)
+        {
+            <article class="product-card">
+                <a class="product-photo" asp-action="Details" asp-route-id="@product.Id">
+                    <img src="@product.ImagePath" alt="@product.Name" loading="lazy" />
+                </a>
+                <div class="product-copy">
+                    <span class="muted">@product.Category.Name</span>
+                    <h3><a asp-action="Details" asp-route-id="@product.Id">@product.Name</a></h3>
+                    <div class="product-buy">
+                        <strong>@product.Price.ToString("N0", locale) ₫</strong>
+                        <form asp-controller="Cart" asp-action="Add" asp-route-id="@product.Id" method="post">
+                            <button class="button secondary small" type="submit" aria-label="Thêm @product.Name vào giỏ">Thêm vào giỏ</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+</section>

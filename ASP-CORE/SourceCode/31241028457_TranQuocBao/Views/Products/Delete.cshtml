@@ -1,0 +1,9 @@
+@model Product
+@{ ViewData["Title"] = "Xóa sản phẩm"; }
+<section class="panel form-panel">
+    <h1>Xóa sản phẩm</h1><p>Bạn có muốn xóa <strong>@Model.Name</strong> khỏi cửa hàng?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="actions">
+        <button class="button danger" type="submit">Xóa sản phẩm</button>
+        <a class="button secondary" asp-action="Manage">Quay lại</a>
+    </form>
+</section>

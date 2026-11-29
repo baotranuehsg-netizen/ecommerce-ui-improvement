@@ -1,0 +1,31 @@
+@model CheckoutInput
+@{
+    ViewData["Title"] = "Đặt hàng";
+    CartPage cart = ViewBag.Cart;
+    var locale = CultureInfo.GetCultureInfo("vi-VN");
+}
+<a class="back-link" asp-action="Index">Quay lại giỏ hàng</a>
+<h1>Đặt hàng</h1>
+<div class="checkout-grid">
+    <section class="panel summary-panel">
+        <h2>Thông tin giao hàng</h2>
+        <form asp-action="Checkout" method="post">
+            <input type="hidden" name="token" value="@ViewBag.CheckoutId" />
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
+            <div class="field"><label asp-for="Name"></label><input asp-for="Name" autocomplete="name" /><span asp-validation-for="Name" class="form-error"></span></div>
+            <div class="field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="email" /><span asp-validation-for="Email" class="form-error"></span></div>
+            <div class="field"><label asp-for="Phone"></label><input asp-for="Phone" autocomplete="tel" /><span asp-validation-for="Phone" class="form-error"></span></div>
+            <div class="field"><label asp-for="Address"></label><textarea asp-for="Address" autocomplete="street-address" rows="3"></textarea><span asp-validation-for="Address" class="form-error"></span></div>
+            <p class="muted">Đơn hàng thực hành. Biểu mẫu chỉ cần thông tin giao hàng mẫu.</p>
+            <button class="button primary" type="submit">Xác nhận đơn hàng</button>
+        </form>
+    </section>
+    <aside class="panel summary-panel">
+        <h2>Tóm tắt đơn hàng</h2>
+        <dl class="facts">
+            @foreach (var line in cart.Lines) { <dt>@line.Quantity × @line.Product.Name</dt><dd>@line.Subtotal.ToString("N0", locale) ₫</dd> }
+            <dt>Tổng tiền</dt><dd><strong>@cart.Total.ToString("N0", locale) ₫</strong></dd>
+        </dl>
+    </aside>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

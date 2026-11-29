@@ -1,0 +1,10 @@
+@model OrderReceipt
+@{ ViewData["Title"] = "Xác nhận đơn hàng"; }
+<section class="panel form-panel confirmation">
+    <p class="confirmation-icon" aria-hidden="true">✓</p>
+    <h1>Đặt hàng thành công</h1>
+    <p>Trạm Vali đã ghi nhận đơn <strong>#@Model.Id</strong>.</p>
+    <p>Tổng tiền <strong>@Model.Total.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) ₫</strong></p>
+    @if (Model.EmailSent) { <p>Email xác nhận đã được gửi.</p> }
+    <a class="button primary" asp-controller="Products" asp-action="Index" asp-fragment="catalog">Tiếp tục mua sắm</a>
+</section>

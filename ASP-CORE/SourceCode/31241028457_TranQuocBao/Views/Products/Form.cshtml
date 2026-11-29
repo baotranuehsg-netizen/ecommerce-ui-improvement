@@ -1,0 +1,30 @@
+@model ProductInput
+@{
+    int? id = ViewBag.ProductId;
+    string action = id.HasValue ? "Edit" : "Create";
+    ViewData["Title"] = id.HasValue ? "Sửa sản phẩm" : "Thêm sản phẩm";
+}
+<a class="back-link" asp-action="Manage">Quản lý sản phẩm</a>
+<section class="panel form-panel">
+    <h1>@ViewData["Title"]</h1>
+    <form asp-action="@action" asp-route-id="@id" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="form-error"></div>
+        <div class="field"><label asp-for="Name"></label><input asp-for="Name" /><span asp-validation-for="Name" class="form-error"></span></div>
+        <div class="field"><label asp-for="Summary"></label><textarea asp-for="Summary" rows="4"></textarea><span asp-validation-for="Summary" class="form-error"></span></div>
+        <div class="form-grid">
+            <div class="field"><label asp-for="CategoryId"></label><select asp-for="CategoryId" asp-items="ViewBag.Categories"><option value="">Chọn thể loại</option></select><span asp-validation-for="CategoryId" class="form-error"></span></div>
+            <div class="field"><label asp-for="ReleaseDate"></label><input asp-for="ReleaseDate" type="date" /><span asp-validation-for="ReleaseDate" class="form-error"></span></div>
+            <div class="field"><label asp-for="Price"></label><input asp-for="Price" type="number" step="0.01" min="5000.01" /><span asp-validation-for="Price" class="form-error"></span></div>
+            <div class="field"><label asp-for="Rating"></label><select asp-for="Rating">
+                @for (var i = 1; i <= 5; i++) { <option value="@i">@i / 5</option> }
+            </select><span asp-validation-for="Rating" class="form-error"></span></div>
+        </div>
+        @if (ViewBag.CurrentImage is string imagePath)
+        {
+            <img class="form-photo" src="@imagePath" alt="Ảnh sản phẩm hiện tại" />
+        }
+        <div class="field"><label asp-for="PictureUpload"></label><input asp-for="PictureUpload" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-guide" /><small id="file-guide">JPG, PNG hoặc WebP, tối đa 4 MB.</small><span asp-validation-for="PictureUpload" class="form-error"></span></div>
+        <button class="button primary" type="submit">Lưu sản phẩm</button>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

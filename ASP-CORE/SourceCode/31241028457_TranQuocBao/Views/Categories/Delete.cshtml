@@ -1,0 +1,18 @@
+@model Category
+@{ ViewData["Title"] = "Xóa thể loại"; }
+<section class="panel form-panel">
+    <h1>Xóa thể loại</h1>
+    @if (Model.Products.Count > 0)
+    {
+        <p><strong>@Model.Name</strong> có @Model.Products.Count sản phẩm. Hãy chuyển các sản phẩm sang thể loại khác trước khi xóa.</p>
+        <a class="button secondary" asp-action="Index">Quay lại</a>
+    }
+    else
+    {
+        <p>Bạn có muốn xóa <strong>@Model.Name</strong>?</p>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="actions">
+            <button class="button danger" type="submit">Xóa thể loại</button>
+            <a class="button secondary" asp-action="Index">Quay lại</a>
+        </form>
+    }
+</section>
